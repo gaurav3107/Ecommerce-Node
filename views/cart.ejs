@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart | Nova Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="hero small">
+      <nav class="nav">
+        <a href="/" class="brand">Nova Store</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/admin">Admin</a>
+          <a href="/cart">Cart (<%= cartCount %>)</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="section">
+      <h1>Your Cart</h1>
+      <% if (cart.length === 0) { %>
+        <p>Your cart is empty. Add a few products to get started.</p>
+      <% } else { %>
+        <div class="panel">
+          <% cart.forEach((item) => { %>
+            <div class="admin-item">
+              <div>
+                <strong><%= item.name %></strong>
+                <p><%= item.quantity %> × $<%= item.price.toFixed(2) %></p>
+              </div>
+              <div class="admin-form" style="display:flex; gap:12px; align-items:center;">
+                <form action="/cart/update" method="POST">
+                  <input type="hidden" name="productId" value="<%= item.id %>" />
+                  <input type="number" name="quantity" min="0" value="<%= item.quantity %>" style="width:70px;" />
+                  <button class="btn small" type="submit">Update</button>
+                </form>
+                <form action="/cart/remove" method="POST">
+                  <input type="hidden" name="productId" value="<%= item.id %>" />
+                  <button class="btn danger small" type="submit">Remove</button>
+                </form>
+              </div>
+            </div>
+          <% }) %>
+          <div class="card-footer" style="margin-top:16px;">
+            <strong>Subtotal: $<%= subtotal.toFixed(2) %></strong>
+            <a class="btn" href="/checkout">Proceed to Checkout</a>
+          </div>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

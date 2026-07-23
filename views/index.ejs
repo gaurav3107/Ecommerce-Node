@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <a href="/" class="brand">Nova Store</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/admin">Admin</a>
+          <a href="/cart">Cart (<%= cartCount %>)</a>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <h1>Shop the latest tech essentials</h1>
+        <p>Discover premium devices, accessories, and everyday gear.</p>
+        <a class="btn" href="#products">Browse Products</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="products" class="section">
+        <div class="section-heading">
+          <h2>Featured Products</h2>
+          <p>Curated picks for modern lifestyles.</p>
+        </div>
+        <div class="product-grid">
+          <% products.forEach((product) => { %>
+            <article class="card">
+              <img src="<%= product.image %>" alt="<%= product.name %>" />
+              <div class="card-body">
+                <span class="pill"><%= product.category %></span>
+                <h3><%= product.name %></h3>
+                <p><%= product.description %></p>
+                <div class="card-footer">
+                  <strong>$<%= Number(product.price).toFixed(2) %></strong>
+                  <div style="display:flex; gap:8px; align-items:center;">
+                    <a class="btn small" href="/products/<%= product.id %>">View</a>
+                    <form action="/cart/add" method="POST">
+                      <input type="hidden" name="productId" value="<%= product.id %>" />
+                      <input type="hidden" name="quantity" value="1" />
+                      <button class="btn small" type="submit">Add</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

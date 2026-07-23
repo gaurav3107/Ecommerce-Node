@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | Nova Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="hero small">
+      <nav class="nav"><a href="/" class="brand">Nova Store</a><div class="nav-links"><a href="/">Home</a><a href="/admin">Admin</a><a href="/cart">Cart (<%= cartCount %>)</a></div></nav>
+    </header>
+    <main class="section checkout-page">
+      <div class="checkout-heading">
+        <div><p class="eyebrow">SECURE CHECKOUT</p><h1>Almost yours.</h1><p>Review your order, then complete payment securely with Stripe.</p></div>
+        <a href="/cart" class="text-link">← Edit cart</a>
+      </div>
+      <% if (typeof error !== 'undefined') { %><div class="checkout-error" role="alert"><%= error %></div><% } %>
+      <div class="checkout-layout">
+        <section class="checkout-summary">
+          <h2>Order summary <span><%= cartCount %> items</span></h2>
+          <div class="checkout-items">
+            <% cart.forEach((item) => { %>
+              <article class="checkout-item">
+                <% if (item.image) { %><img src="<%= item.image %>" alt="" /><% } %>
+                <div><strong><%= item.name %></strong><small>Quantity <%= item.quantity %></small></div>
+                <strong>$<%= (item.price * item.quantity).toFixed(2) %></strong>
+              </article>
+            <% }) %>
+          </div>
+          <div class="checkout-total"><span>Total</span><strong>$<%= subtotal.toFixed(2) %></strong></div>
+        </section>
+        <aside class="payment-card">
+          <div class="payment-icon">🔒</div><h2>Pay securely</h2>
+          <p>Shipping details and payment are collected on Stripe's encrypted checkout page.</p>
+          <form action="/checkout" method="POST"><button class="btn checkout-button" type="submit" <%= stripeEnabled ? '' : 'disabled' %>>Continue to payment <span>→</span></button></form>
+          <% if (!stripeEnabled) { %><p class="setup-note">Stripe is not configured. Add a secret key to start accepting payments.</p><% } %>
+          <p class="payment-note">Powered by <strong>stripe</strong> · Cards and wallets supported</p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

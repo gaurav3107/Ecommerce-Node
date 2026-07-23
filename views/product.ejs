@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= product.name %> | Nova Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="hero small">
+      <nav class="nav">
+        <a href="/" class="brand">Nova Store</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/admin">Admin</a>
+          <a href="/cart">Cart (<%= cartCount %>)</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="detail-page">
+      <div class="detail-card">
+        <img src="<%= product.image %>" alt="<%= product.name %>" />
+        <div>
+          <span class="pill"><%= product.category %></span>
+          <h1><%= product.name %></h1>
+          <p><%= product.description %></p>
+          <h2>$<%= Number(product.price).toFixed(2) %></h2>
+          <form action="/cart/add" method="POST" style="display:flex; gap:12px; align-items:center; margin-bottom:16px;">
+            <input type="hidden" name="productId" value="<%= product.id %>" />
+            <input type="number" name="quantity" min="1" value="1" style="width:80px; padding:8px;" />
+            <button class="btn" type="submit">Add to Cart</button>
+          </form>
+          <a class="btn" href="/">Back to shop</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
